@@ -742,6 +742,9 @@ html.fx-c-view.fx-c-down .fx-ring b,html.fx-c-open.fx-c-down .fx-ring b{transfor
 .fx-mag{transition:transform .4s cubic-bezier(.2,.8,.3,1)}
 .fx-mag .fx-mi{display:inline-block;transition:transform .4s cubic-bezier(.2,.8,.3,1)}
 
+/* telefonda sahifa ekrandan kengayib ketmasin */
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
 /* rasmlarni himoyalash */
 img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .lb-wrap{position:relative;line-height:0;max-width:92vw;max-height:86vh}
