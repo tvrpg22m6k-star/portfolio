@@ -742,6 +742,22 @@ html.fx-c-view.fx-c-down .fx-ring b,html.fx-c-open.fx-c-down .fx-ring b{transfor
 .fx-mag{transition:transform .4s cubic-bezier(.2,.8,.3,1)}
 .fx-mag .fx-mi{display:inline-block;transition:transform .4s cubic-bezier(.2,.8,.3,1)}
 
+/* ariza formasi */
+.fx-form{display:grid;gap:10px;max-width:560px}
+.fx-frow{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
+.fx-form input,.fx-form textarea{width:100%;background:#fff;border:2px solid transparent;border-radius:22px;padding:16px 22px;font-size:15px;font-family:inherit;color:#111;outline:0;transition:border-color .25s}
+.fx-form textarea{resize:vertical;min-height:96px;border-radius:22px;line-height:1.45}
+.fx-form input::placeholder,.fx-form textarea::placeholder{color:#8a8a8a}
+.fx-form input:focus,.fx-form textarea:focus{border-color:var(--ink)}
+.fx-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.fx-fbot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#contactSend{background:var(--ink);color:#fff;padding:17px 34px;border-radius:100px;font-weight:700;font-size:15px;white-space:nowrap;transition:background .3s,opacity .3s}
+#contactSend:hover{background:#000}
+#contactSend:disabled{opacity:.6}
+.fx-fs{margin:0;font-size:14px;font-weight:600;min-height:1em}
+.fx-fs.ok{color:#bff5d0}.fx-fs.err{color:#ffd2d2}
+.fx-fs a{color:#fff;text-decoration:underline}
+@media(max-width:600px){.fx-frow{grid-template-columns:1fr}.fx-form input,.fx-form textarea{padding:14px 18px;font-size:16px}#contactSend{width:100%}}
 /* telefonda sahifa ekrandan kengayib ketmasin */
 html,body{overflow-x:hidden}
 @supports (overflow:clip){html,body{overflow-x:clip}}
@@ -871,10 +887,15 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   <div class="contact reveal">
     <h2 id="contactTitle"></h2>
     <p id="contactText"></p>
-    <div class="mailrow">
-      <input type="email" id="contactMail" placeholder="E-mail...">
-      <button id="contactSend"></button>
-    </div>
+    <form class="fx-form" id="fxForm" novalidate>
+      <div class="fx-frow">
+        <input type="text" id="fxName" maxlength="80" autocomplete="name">
+        <input type="text" id="contactMail" maxlength="120" autocomplete="off" required>
+      </div>
+      <textarea id="fxMsg" rows="3" maxlength="1500"></textarea>
+      <input type="text" id="fxHp" name="website" tabindex="-1" autocomplete="off" class="fx-hp" aria-hidden="true">
+      <div class="fx-fbot"><button id="contactSend" type="submit"></button><p class="fx-fs" id="fxStatus" role="status" aria-live="polite"></p></div>
+    </form>
     <div class="socials" id="socials"></div>
   </div>
 </section>
@@ -1522,7 +1543,7 @@ const CONFIG = {
     },
     phone: "(90) 119-59-09",
     phoneLink: "tel:+998901195909",
-    mailPlaceholder: { uz: "E-mail manzilingiz...", ru: "Введите ваш E-mail...", en: "Your e-mail..." },
+    mailPlaceholder: { uz: "Telegram, telefon yoki email *", ru: "Telegram, телефон или email *", en: "Telegram, phone or email *" },
     send: { uz: "Yuborish", ru: "Отправить", en: "Send" },
     email: "mailto:", // 👈 pochtangiz: "mailto:you@mail.com"
     instagram: "https://www.instagram.com/tshookh?igsh=MWI3NnRvbGJtNGdoMg%3D%3D&utm_source=qr",
@@ -1950,10 +1971,18 @@ const CONFIG = {
     cv: { uz: "Rezyume", ru: "Резюме", en: "Resume" },
     cvdl: { uz: "Rezyumeni yuklab olish", ru: "Скачать резюме", en: "Download resume" },
     pal: { uz: "Brend ranglari · bosing, kod nusxalanadi", ru: "Цвета бренда · нажмите, чтобы скопировать", en: "Brand colours · click to copy" },
-    copied: { uz: "Nusxalandi", ru: "Скопировано", en: "Copied" }
+    copied: { uz: "Nusxalandi", ru: "Скопировано", en: "Copied" },
+    fName: { uz: "Ismingiz", ru: "Ваше имя", en: "Your name" },
+    fMsg: { uz: "Qisqacha: qanday loyiha, qachongacha kerak...", ru: "Коротко: какой проект, к какому сроку...", en: "Briefly: what project, by when..." },
+    fNeed: { uz: "Siz bilan bog'lanishim uchun Telegram, telefon yoki email yozing", ru: "Укажите Telegram, телефон или email, чтобы я мог ответить", en: "Add your Telegram, phone or email so I can reply" },
+    fSending: { uz: "Yuborilmoqda...", ru: "Отправляю...", en: "Sending..." },
+    fOk: { uz: "✓ Xabaringiz yuborildi! Tez orada javob beraman.", ru: "✓ Сообщение отправлено! Скоро отвечу.", en: "✓ Message sent! I'll reply soon." },
+    fErr: { uz: "Yuborib bo'lmadi. Iltimos, to'g'ridan-to'g'ri yozing:", ru: "Не удалось отправить. Напишите напрямую:", en: "Couldn't send. Please write directly:" }
   };
   function fxLang() {
     document.querySelectorAll(".fx-t").forEach((n) => { const t = FX_T[n.dataset.k]; if (t) n.textContent = L(t); });
+    const fn = document.getElementById("fxName"), fm = document.getElementById("fxMsg");
+    if (fn) fn.placeholder = L(FX_T.fName); if (fm) fm.placeholder = L(FX_T.fMsg);
   }
   function renderPal(p) {
     const box = $("#dPal"), c = FX_PAL[p.id];
@@ -2227,11 +2256,24 @@ const CONFIG = {
     });
 
     // contact send (no backend — opens mail / telegram)
-    $("#contactSend").addEventListener("click", () => {
-      const v = $("#contactMail").value.trim();
-      const to = CONFIG.contact.email && CONFIG.contact.email !== "mailto:" ? CONFIG.contact.email : null;
-      if (to) window.location.href = to + "?subject=Portfolio&body=" + encodeURIComponent(v);
-      else window.open(CONFIG.contact.telegram, "_blank");
+    const fxOpened = Date.now();
+    $("#fxForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("#contactSend"), st = $("#fxStatus"), c = $("#contactMail");
+      const show = (k, cls) => { st.textContent = L(FX_T[k]); st.className = "fx-fs " + (cls || ""); };
+      if (!c.value.trim()) { show("fNeed", "err"); c.focus(); return; }
+      btn.disabled = true; show("fSending");
+      try {
+        const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: $("#fxName").value, contact: c.value, message: $("#fxMsg").value, website: $("#fxHp").value, t: Date.now() - fxOpened, lang }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error("x");
+        $("#fxForm").reset(); show("fOk", "ok");
+      } catch (err) {
+        st.innerHTML = ""; st.className = "fx-fs err";
+        st.append(L(FX_T.fErr) + " ");
+        const a = document.createElement("a"); a.href = CONFIG.contact.telegram; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Telegram →"; st.appendChild(a);
+      } finally { btn.disabled = false; }
     });
 
     // menyu bosilganda — ishonchli silliq o'tish
