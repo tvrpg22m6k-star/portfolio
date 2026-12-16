@@ -655,15 +655,126 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line)}
   .pset-orig{gap:8px}
   .pset-head span{font-size:11px}
 }
+
+/* ===== FX: tanlangan g'oyalar ===== */
+/* 20 yuklanish */
+.fx-loader{position:fixed;inset:0;z-index:10000;background:#000;display:grid;place-items:center;animation:fxUp .7s cubic-bezier(.7,0,.2,1) 1.55s forwards}
+.fx-loader svg{width:min(240px,56vw);overflow:visible}
+.fx-loader text{font-family:var(--font-display);font-weight:900;font-size:120px;fill:transparent;stroke:var(--bone);stroke-width:1.6;stroke-dasharray:420;stroke-dashoffset:420;animation:fxDraw 1s cubic-bezier(.6,.1,.2,1) forwards,fxFill .35s ease .95s forwards}
+.fx-loader text.h{font-style:italic;stroke:var(--red);--f:var(--red);animation-delay:.25s,1.05s}
+.fx-loader text.s{--f:var(--bone)}
+.fx-lbar{position:absolute;left:50%;bottom:16vh;width:150px;height:2px;margin-left:-75px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.fx-lbar i{display:block;height:100%;width:0;background:var(--red);animation:fxBar 1.4s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes fxDraw{to{stroke-dashoffset:0}}@keyframes fxFill{to{fill:var(--f)}}@keyframes fxBar{to{width:100%}}
+@keyframes fxUp{to{transform:translateY(-100%);visibility:hidden}}
+html.fx-noload .fx-loader{display:none}
+html.fx-loading .hero-name .ln span{transform:translateY(110%)!important}
+
+/* 2 papka ichidan ishlar */
+.fx-sh{position:absolute;left:50%;top:15%;height:66%;aspect-ratio:9/16;border-radius:9px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(255,255,255,.07);box-shadow:0 14px 34px rgba(0,0,0,.5);transform:translateX(-50%);transition:transform .6s var(--ease),opacity .35s ease}
+.fx-sh.land{top:24%;height:46%;aspect-ratio:16/10}
+.fx-sh img{width:100%;height:100%;object-fit:cover;display:block}
+.fx-sh.a,.fx-sh.c{opacity:0}
+@media (hover:hover) and (min-width:761px){.folders{margin-top:86px}}
+@media (hover:hover){
+  .folder:hover .fx-sh.a,.folder:hover .fx-sh.c{opacity:1}
+  .folder:hover .fx-sh.a{transform:translate(-128%,-36%) rotate(-13deg);transition-delay:.03s}
+  .folder:hover .fx-sh.b{transform:translate(-50%,-52%)}
+  .folder:hover .fx-sh.c{transform:translate(28%,-36%) rotate(13deg);transition-delay:.07s}
+  .folder:hover .fx-sh.land.a{transform:translate(-82%,-58%) rotate(-9deg)}
+  .folder:hover .fx-sh.land.b{transform:translate(-50%,-80%)}
+  .folder:hover .fx-sh.land.c{transform:translate(-18%,-58%) rotate(9deg)}
+  .folder:hover .folder-count{opacity:0}
+}
+
+/* 12 rezyume */
+.fx-cv{position:relative}
+.fx-cvb{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:100px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:600;font-size:13.5px;color:var(--bone);transition:border-color .3s,background .3s}
+.fx-cvb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fx-cv:hover .fx-cvb,.fx-cv.open .fx-cvb{border-color:var(--red);background:rgba(47,109,255,.14)}
+.fx-cvm{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;padding:6px;border-radius:16px;background:#16161b;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.25s var(--ease);z-index:20}
+.fx-cv:hover .fx-cvm,.fx-cv.open .fx-cvm{opacity:1;transform:none;pointer-events:auto}
+.fx-cvm a{display:flex;justify-content:space-between;gap:14px;padding:11px 13px;border-radius:11px;font-weight:600;font-size:14px}
+.fx-cvm a span{color:var(--ash);font-weight:500}.fx-cvm a:hover{background:rgba(255,255,255,.06)}
+.fx-mmcv{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}
+.fx-mmcv span{width:100%;color:var(--ash);font-size:13px;font-weight:600}
+.fx-mmcv a{padding:12px 18px;border-radius:100px;border:1px solid var(--line);font-weight:700;font-size:15px}
+.fx-cvrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:26px}
+.fx-cvrow span{width:100%;text-align:center;font-weight:600;opacity:.85}
+.fx-cvrow a{display:inline-block;padding:14px 22px;border-radius:100px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);font-weight:700;font-size:15px;color:#fff;transition:background .3s}
+.fx-cvrow a:hover{background:rgba(255,255,255,.24)}
+@media(max-width:760px){.fx-cv{display:none}}
+
+/* 33 brend ranglari */
+.fx-pal{margin-top:26px}
+.fx-pal[hidden]{display:none}
+.fx-pal-l{display:block;font-size:13px;font-weight:600;color:var(--ash);margin-bottom:14px}
+.fx-pal-s{display:flex;flex-wrap:wrap;gap:14px}
+.fx-pal-s button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:var(--ash)}
+.fx-pal-s i{width:58px;height:58px;border-radius:50%;background:var(--c);border:2px solid rgba(255,255,255,.14);transition:transform .35s var(--ease),box-shadow .35s}
+.fx-pal-s button:hover i{transform:translateY(-4px);box-shadow:0 12px 26px -6px var(--c)}
+.fx-pal-s span{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.fx-pal-s button.ok span{color:#22c55e}
+
+
+/* 6 aqlli kursor */
+.fx-cur,.fx-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .25s}
+.fx-cur{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--bone)}
+.fx-ring{width:38px;height:38px;margin:-19px 0 0 -19px;display:grid;place-items:center}
+.fx-ring b{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(244,242,238,.55);transition:transform .45s cubic-bezier(.2,.8,.3,1),background .3s,border-color .3s}
+.fx-ring em{position:relative;font-style:normal;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#000;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease);white-space:nowrap}
+html.fx-c-on .fx-cur,html.fx-c-on .fx-ring{opacity:1}
+html.fx-c-link .fx-ring b{transform:scale(1.55);background:rgba(244,242,238,.12);border-color:rgba(244,242,238,.8)}
+html.fx-c-link .fx-cur{opacity:0}
+html.fx-c-view .fx-ring b,html.fx-c-open .fx-ring b{transform:scale(2.5);background:var(--bone);border-color:var(--bone)}
+html.fx-c-open .fx-ring b{background:var(--red);border-color:var(--red)}
+html.fx-c-open .fx-ring em{color:#fff}
+html.fx-c-view .fx-ring em,html.fx-c-open .fx-ring em{opacity:1;transform:none}
+html.fx-c-view .fx-cur,html.fx-c-open .fx-cur{opacity:0}
+html.fx-c-down .fx-ring b{transform:scale(.8)}
+html.fx-c-view.fx-c-down .fx-ring b,html.fx-c-open.fx-c-down .fx-ring b{transform:scale(2.2)}
+@media (hover:hover) and (pointer:fine){
+  html.fx-cursor,html.fx-cursor *{cursor:none!important}
+  html.fx-cursor input,html.fx-cursor textarea{cursor:text!important}
+}
+
+/* 19 magnit */
+.fx-mag{transition:transform .4s cubic-bezier(.2,.8,.3,1)}
+.fx-mag .fx-mi{display:inline-block;transition:transform .4s cubic-bezier(.2,.8,.3,1)}
+
+@media (prefers-reduced-motion:reduce){.fx-loader{display:none}.fx-sh{transition:none}}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shokhrukh-portfolio.vercel.app/">
+<meta property="og:site_name" content="Turayev Shoxrux">
+<meta property="og:title" content="Turayev Shoxrux — Dizayner">
+<meta property="og:description" content="SMM · Brending · Poligrafiya. Ishlarim bilan tanishing / Портфолио работ">
+<meta property="og:image" content="https://shokhrukh-portfolio.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shokhrukh-portfolio.vercel.app/og.png">
+<script>try{if(sessionStorage.getItem("fxl"))document.documentElement.classList.add("fx-noload")}catch(e){}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<div class="fx-loader" id="fxLoader" aria-hidden="true">
+  <svg viewBox="0 0 240 130"><text x="22" y="104" class="s">S</text><text x="122" y="104" class="h">H</text></svg>
+  <div class="fx-lbar"><i></i></div>
+</div>
 
 <!-- NAV -->
 <nav class="nav" id="nav">
   <a href="#top" class="logo">S<span class="slash">H</span></a>
   <div class="nav-center" id="navCenter"></div>
   <div class="nav-right">
+    <div class="fx-cv" id="fxCv">
+      <button class="fx-cvb" type="button" aria-haspopup="true"><span class="fx-t" data-k="cv">Rezyume</span><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></button>
+      <div class="fx-cvm">
+        <a href="resume_ru.pdf" download="Turayev_Shoxrux_CV_RU.pdf" target="_blank" rel="noopener">Русский <span>PDF</span></a>
+        <a href="resume_en.pdf" download="Turayev_Shoxrux_CV_EN.pdf" target="_blank" rel="noopener">English <span>PDF</span></a>
+      </div>
+    </div>
     <div class="lang" id="lang">
       <button data-lang="uz">UZ</button>
       <button data-lang="ru" class="active">RU</button>
@@ -677,6 +788,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line)}
 <div class="mobile-menu" id="mobileMenu">
   <button class="mm-close" id="mmClose" aria-label="Close">&times;</button>
   <div id="mobileLinks"></div>
+  <div class="fx-mmcv"><span class="fx-t" data-k="cv">Rezyume</span><a href="resume_ru.pdf" download="Turayev_Shoxrux_CV_RU.pdf" target="_blank" rel="noopener">RU · PDF</a><a href="resume_en.pdf" download="Turayev_Shoxrux_CV_EN.pdf" target="_blank" rel="noopener">EN · PDF</a></div>
 </div>
 
 <div class="ambient" aria-hidden="true"><span></span><span></span></div>
@@ -757,6 +869,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line)}
       <button id="contactSend"></button>
     </div>
     <div class="socials" id="socials"></div>
+    <div class="fx-cvrow"><span class="fx-t" data-k="cvdl">Rezyumeni yuklab olish</span><a class="fx-mag" href="resume_ru.pdf" download="Turayev_Shoxrux_CV_RU.pdf" target="_blank" rel="noopener">RU · PDF ↓</a><a class="fx-mag" href="resume_en.pdf" download="Turayev_Shoxrux_CV_EN.pdf" target="_blank" rel="noopener">EN · PDF ↓</a></div>
   </div>
 </section>
 </main>
@@ -778,6 +891,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line)}
     <span class="eyebrow tag" id="dTag"></span>
     <h1 id="dTitle"></h1>
     <p class="desc" id="dDesc"></p>
+    <div class="fx-pal" id="dPal" hidden></div>
   </div>
   <div class="gallery" id="dGallery"></div>
   <div class="detail-nav" id="dNav"></div>
@@ -1491,6 +1605,7 @@ const CONFIG = {
 
   /* ---------- RENDER ---------- */
   function renderStatic() {
+    fxLang();
     // nav
     const nc = $("#navCenter"), ml = $("#mobileLinks");
     nc.innerHTML = ""; ml.innerHTML = "";
@@ -1807,6 +1922,43 @@ const CONFIG = {
       bar.appendChild(b);
     });
   }
+
+  /* ---------- FX: papka ichidagi ishlar ---------- */
+  function fxLand(s) { const d = (SHOT_DIMS[s] || "").split(",").map(Number); return d[0] > d[1] * 1.05; }
+  function fxPeek(p) {
+    let a = [];
+    if (p.images && p.images.length) a = p.images.slice(0, 3);
+    else if (p.groups) a = p.groups.slice(0, 3).map((g) => g.images[0]);
+    else if (p.sets) a = p.sets.slice(0, 3).map((s) => s.mockup);
+    if (a.length && a.length < 3 && p.cover) a = [p.cover, ...a].slice(0, 3);
+    return a.filter(Boolean);
+  }
+  /* ---------- FX: brend ranglari ---------- */
+  const FX_PAL = {
+    "brand-karvon": ["#03264A", "#BE8A43", "#F9EFE7", "#635F5B"],
+    "brand-eden-gym": ["#C7FF34", "#161616", "#E9EFDB", "#B1B4A5"],
+    "brand-b2-management": ["#F42727", "#363A3F", "#EDE9E3", "#625E64"],
+    "brand-besedkachi": ["#6D2E38", "#BA8C55", "#E3DBCF", "#422528"]
+  };
+  const FX_T = {
+    cv: { uz: "Rezyume", ru: "Резюме", en: "Resume" },
+    cvdl: { uz: "Rezyumeni yuklab olish", ru: "Скачать резюме", en: "Download resume" },
+    pal: { uz: "Brend ranglari · bosing, kod nusxalanadi", ru: "Цвета бренда · нажмите, чтобы скопировать", en: "Brand colours · click to copy" },
+    copied: { uz: "Nusxalandi", ru: "Скопировано", en: "Copied" }
+  };
+  function fxLang() {
+    document.querySelectorAll(".fx-t").forEach((n) => { const t = FX_T[n.dataset.k]; if (t) n.textContent = L(t); });
+  }
+  function renderPal(p) {
+    const box = $("#dPal"), c = FX_PAL[p.id];
+    if (!c) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    box.innerHTML = `<span class="fx-pal-l">${L(FX_T.pal)}</span><div class="fx-pal-s">${c.map((x) => `<button type="button" class="fx-mag" style="--c:${x}" data-c="${x}"><i></i><span>${x}</span></button>`).join("")}</div>`;
+    box.querySelectorAll("button").forEach((b) => b.onclick = () => {
+      const done = () => { const s = b.querySelector("span"); s.textContent = L(FX_T.copied); b.classList.add("ok"); setTimeout(() => { s.textContent = b.dataset.c; b.classList.remove("ok"); }, 1300); };
+      try { navigator.clipboard.writeText(b.dataset.c).then(done, done); } catch (e) { done(); }
+    });
+  }
   function renderFolders() {
     const box = $("#folders"); box.innerHTML = "";
     renderTabs();
@@ -1821,9 +1973,9 @@ const CONFIG = {
         <div class="folder-inner">
           ${count ? `<span class="folder-count">${count}</span>` : ``}
           <div class="folder-back"></div>
-          <div class="folder-sheet">
+          ${p.cta || !fxPeek(p).length ? `<div class="folder-sheet">
             ${p.cta ? `<span class="cta-plus">+</span>` : (p.cover ? `<img src="${p.cover}" alt="" loading="lazy">` : `<span class="mono">${monogram(L(p.title))}</span>`)}
-          </div>
+          </div>` : fxPeek(p).map((s, k) => `<div class="fx-sh ${"abc"[k]}${fxLand(s) ? " land" : ""}"><img src="${s}" alt="" loading="lazy"></div>`).join("")}
           <div class="folder-lid">
             ${p.cta ? `<span class="cta-ring"></span>` : ``}
             <div class="lidlogo">${p.logo ? `<img src="${p.logo}" alt="">` : `<span>${p.cta ? "★" : monogram(L(p.title))}</span>`}</div>
@@ -1862,6 +2014,7 @@ const CONFIG = {
     $("#dTag").textContent = L(CONFIG.projects.eyebrow);
     $("#dTitle").textContent = L(p.title) + (L(p.sub) ? "" : "");
     $("#dDesc").textContent = L(p.desc);
+    renderPal(p);
     // gallery
     const g = $("#dGallery"); g.innerHTML = "";
     if (p.cta) {
@@ -2102,6 +2255,85 @@ const CONFIG = {
   else init();
 })();
 
+</script>
+
+<script>
+/* ===== FX: yuklanish, kursor, magnit ===== */
+(function () {
+  const doc = document.documentElement, fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const lng = () => doc.lang || "ru";
+  const T = { view: { uz: "Ko'rish", ru: "Смотреть", en: "View" }, open: { uz: "Ochish", ru: "Открыть", en: "Open" } };
+
+  /* 20: yuklanish — har sessiyada bir marta */
+  const ld = document.getElementById("fxLoader");
+  if (ld && !doc.classList.contains("fx-noload") && !reduce) {
+    doc.classList.add("fx-loading");
+    setTimeout(() => doc.classList.remove("fx-loading"), 1700);
+    setTimeout(() => { ld.remove(); }, 2400);
+    try { sessionStorage.setItem("fxl", "1"); } catch (e) {}
+  } else if (ld) ld.remove();
+
+  /* 12: rezyume menyusi telefonda bosilganda ochiladi */
+  const cv = document.getElementById("fxCv");
+  if (cv) {
+    cv.querySelector(".fx-cvb").addEventListener("click", (e) => { e.stopPropagation(); cv.classList.toggle("open"); });
+    document.addEventListener("click", (e) => { if (!cv.contains(e.target)) cv.classList.remove("open"); });
+  }
+
+  if (!fine || reduce) return;
+
+  /* 6: aqlli kursor */
+  doc.classList.add("fx-cursor");
+  const dot = document.createElement("div"); dot.className = "fx-cur";
+  const ring = document.createElement("div"); ring.className = "fx-ring"; ring.innerHTML = "<b></b><em></em>";
+  document.body.append(dot, ring);
+  const em = ring.querySelector("em");
+  let mx = -100, my = -100, rx = -100, ry = -100, state = "";
+  const setState = (s) => {
+    if (s === state) return; state = s;
+    doc.classList.remove("fx-c-link", "fx-c-view", "fx-c-open");
+    if (s) doc.classList.add("fx-c-" + s);
+    if (s === "view" || s === "open") em.textContent = (T[s][lng()] || T[s].en);
+  };
+  const pick = (t) => {
+    if (!t || !t.closest) return "";
+    if (t.closest(".folder")) return "open";
+    if (t.closest(".shot, .pset-orig img, .pset-mock img, .gallery img")) return "view";
+    if (t.closest("a, button, [role=button], label, select, .cat-tab")) return "link";
+    return "";
+  };
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    mx = e.clientX; my = e.clientY; doc.classList.add("fx-c-on");
+    setState(pick(e.target));
+  }, { passive: true });
+  const repick = () => { const t = document.elementFromPoint(mx, my); setState(pick(t)); };
+  addEventListener("scroll", repick, { passive: true, capture: true });
+  addEventListener("click", () => { setTimeout(repick, 60); setTimeout(repick, 450); }, true);
+  addEventListener("keyup", () => setTimeout(repick, 60));
+  document.addEventListener("pointerleave", () => doc.classList.remove("fx-c-on"));
+  addEventListener("blur", () => doc.classList.remove("fx-c-on"));
+  addEventListener("pointerdown", () => doc.classList.add("fx-c-down"));
+  addEventListener("pointerup", () => doc.classList.remove("fx-c-down"));
+  const loop = () => {
+    rx += (mx - rx) * .2; ry += (my - ry) * .2;
+    dot.style.transform = `translate(${mx}px,${my}px)`; ring.style.transform = `translate(${rx}px,${ry}px)`;
+    requestAnimationFrame(loop);
+  };
+  loop();
+
+  /* 19: magnit tugmalar */
+  const MAG = "#contactSend, .socials a, .fx-cvb, .fx-mag, .about-cta .arrow, .back-btn, .cat-tab, .lang button";
+  document.addEventListener("pointermove", (e) => {
+    const el = e.target.closest && e.target.closest(MAG);
+    document.querySelectorAll(".fx-pull").forEach((o) => { if (o !== el) { o.style.transform = ""; o.classList.remove("fx-pull"); } });
+    if (!el) return;
+    const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    const k = r.width > 120 ? .18 : .32;
+    el.classList.add("fx-pull", "fx-mag"); el.style.transform = `translate(${dx * k}px,${dy * k}px)`;
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
