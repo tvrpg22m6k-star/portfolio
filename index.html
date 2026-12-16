@@ -742,6 +742,10 @@ html.fx-c-view.fx-c-down .fx-ring b,html.fx-c-open.fx-c-down .fx-ring b{transfor
 .fx-mag{transition:transform .4s cubic-bezier(.2,.8,.3,1)}
 .fx-mag .fx-mi{display:inline-block;transition:transform .4s cubic-bezier(.2,.8,.3,1)}
 
+/* rasmlarni himoyalash */
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.lb-wrap{position:relative;line-height:0;max-width:92vw;max-height:86vh}
+.lb-shield{position:absolute;inset:0;z-index:1}
 @media (prefers-reduced-motion:reduce){.fx-loader{display:none}.fx-sh{transition:none}}
 </style>
 <meta property="og:type" content="website">
@@ -901,7 +905,7 @@ html.fx-c-view.fx-c-down .fx-ring b,html.fx-c-open.fx-c-down .fx-ring b{transfor
 <div class="lightbox" id="lightbox">
   <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
   <button class="lb-arrow lb-prev" id="lbPrev" aria-label="Prev">&larr;</button>
-  <img id="lbImg" alt="">
+  <div class="lb-wrap"><img id="lbImg" alt=""><span class="lb-shield" aria-hidden="true"></span></div>
   <button class="lb-arrow lb-next" id="lbNext" aria-label="Next">&rarr;</button>
 </div>
 
@@ -2280,6 +2284,11 @@ const CONFIG = {
     cv.querySelector(".fx-cvb").addEventListener("click", (e) => { e.stopPropagation(); cv.classList.toggle("open"); });
     document.addEventListener("click", (e) => { if (!cv.contains(e.target)) cv.classList.remove("open"); });
   }
+
+  /* rasmlarni saqlab olishni qiyinlashtirish */
+  const PROT = "img, .shot, .fx-sh, .lb-wrap, .folder, .gallery, .pset";
+  document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.target.closest(PROT)) e.preventDefault(); });
+  document.addEventListener("dragstart", (e) => { if (e.target.tagName === "IMG") e.preventDefault(); });
 
   if (!fine || reduce) return;
 
